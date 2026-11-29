@@ -32,6 +32,7 @@ window.ROUTINE = [
           { id: "covert-ops", text: "Dispatch covert ops", icon: "i-covert-order" },
           { id: "help-ops", text: "Help alliance ops", icon: "i-alliance-aid" },
           { id: "freebies", text: "Collect various freebies", icon: "i-resource-supply" },
+          { id: "arena-likes", text: "Give Out Likes in the Arena", icon: "b-arena" },
           { id: "builds-research", text: "Start new builds and research for the day", icon: "i-build-hammer" },
         ],
       },
