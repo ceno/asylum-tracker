@@ -31,7 +31,7 @@ window.ROUTINE = [
           { id: "recruit-survivor", text: "Recruit 1 survivor", icon: "i-survivor-ticket" },
           { id: "covert-ops", text: "Dispatch covert ops", icon: "i-covert-order" },
           { id: "help-ops", text: "Help alliance ops", icon: "i-alliance-aid" },
-          { id: "freebies", text: "Collect various freebies", icon: "i-resource-supply" },
+          { id: "free-diamonds", text: "Collect free diamonds from the store", icon: "i-diamonds" },
           { id: "arena-likes", text: "Give Out Likes in the Arena", icon: "b-arena" },
           { id: "builds-research", text: "Start new builds and research for the day", icon: "i-build-hammer" },
         ],
