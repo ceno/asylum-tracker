@@ -5,6 +5,7 @@
 //   b-  a building, drawn as is
 //   h-  hero art, cropped to the face on the Duel banner
 //   art- a scene, cropped like hero art
+//   m-  a monster portrait, drawn as a framed tile
 
 window.ROUTINE = [
   {
@@ -99,6 +100,31 @@ window.LAST_CHANCE = [
   { id: "vip-shop", text: "Buy what you want in the VIP Shop", resets: "week", icon: "i-vip-points" },
   { id: "expedition-shop", text: "Buy what you want in the Expedition Shop", resets: "week", icon: "b-explorers-camp" },
   { id: "sanctuary-shop", text: "Buy what you want in the Sanctuary Shop", resets: "week", icon: "b-sanctuary" },
+];
+
+// Events with a plan worth remembering. An event's card sits above the Duel card on its server
+// weekday (`weekday`, a name from WEEKDAYS in app.js), for whichever day is selected. Its banner is
+// `art` with `face` on the right, faded in like hero art. Then the `goal`, and the `steps` in
+// order, each with the game's map `labels` to look for: a level on an orange shield and a name.
+// The Crystal Cluster Valley numbers and tip come from the LA-S78 fan site's guide
+// (LA-S78/la-s78.github.io `_source/crystal.md`).
+window.EVENTS = [
+  {
+    id: "crystal-valley",
+    title: "Crystal Cluster Valley",
+    weekday: "Sun",
+    meta: "Solo · 30 min",
+    art: "art-crystal-valley",
+    face: "m-plague-doctor",
+    goal: { text: "150,000 crystals", icon: "i-crystal" },
+    steps: [
+      { title: "Kill Plague Rats", text: "Until the skill tree is full: 2,300 skill crystals.", icon: "m-plague-rat",
+        labels: [{ level: 1, name: "Plague Rat", note: "75 each" }, { level: 2, name: "Plague Rat", note: "150 each" }] },
+      { title: "Gather crystal clusters", text: "Level 2 and level 3 only.", icon: "i-crystal",
+        labels: [{ level: 2, name: "Crystal Cluster" }, { level: 3, name: "Crystal Cluster" }] },
+    ],
+    tip: "Last 7 minutes: the Sacred Crystal Cluster in the centre opens.",
+  },
 ];
 
 // objectives: the few things that score best that day, shown under "Anytime" or on the
@@ -216,7 +242,7 @@ window.SURVIVAL_BATTLE = {
 
 // The tile colour behind each item icon (i-), as the game frames items by rarity. Blue unless listed.
 window.ICON_RARITY = {
-  purple: ["i-raven-essence", "i-raven-fruit", "i-raven-chest", "i-feather", "i-hero-shard", "i-skill-book", "i-study-scroll"],
+  purple: ["i-raven-essence", "i-raven-fruit", "i-raven-chest", "i-feather", "i-hero-shard", "i-skill-book", "i-study-scroll", "i-crystal"],
   orange: ["i-trade-agreement", "i-covert-order", "i-deluxe-chest", "i-ur-sword", "i-recruit-ticket", "i-vip-points", "i-eliminate", "i-rally"],
   green: ["i-resource-supply", "i-survivor-ticket", "i-alliance-aid", "i-help-research", "i-sign-medal", "i-refined-iron"],
   gold: ["i-alliance-coins", "i-gear-chest", "i-outstanding", "i-territory-raid", "i-build-hammer", "i-weakened"],

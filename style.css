@@ -34,6 +34,10 @@
   --stroke: #3a2208;      /* the outline round gold titles */
   --frame-ink: #f1f5fa;   /* text on the page */
   --frame-muted: #9db0c6;
+  --shield-1: #ffc457;    /* the orange level shield on the game's map labels, top to bottom */
+  --shield-2: #d8641a;
+  --pill-1: #858d9b;      /* the grey name pill beside it */
+  --pill-2: #5d6472;
   --font-body: "Nunito", ui-rounded, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: "Lilita One", "Nunito", system-ui, sans-serif;
   color-scheme: dark;
@@ -57,7 +61,7 @@ a { color: var(--accent); }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 
 /* Gold titles with a dark outline, as in the game. */
-h1, .duel-head h2, .foldable h2 {
+h1, .duel-head h2, .event-head h2, .foldable h2 {
   color: var(--gold); letter-spacing: .01em;
   text-shadow: 2px 0 0 var(--stroke), -2px 0 0 var(--stroke), 0 2px 0 var(--stroke), 0 -2px 0 var(--stroke),
     1.5px 1.5px 0 var(--stroke), -1.5px 1.5px 0 var(--stroke), 1.5px -1.5px 0 var(--stroke), -1.5px -1.5px 0 var(--stroke),
@@ -121,6 +125,8 @@ h1 { font-size: 1.3rem; }
 .ico[data-kind="i"][data-rarity="green"] { background: linear-gradient(160deg, #8fd866, #3a8a26); }
 .ico[data-kind="i"][data-rarity="gold"] { background: linear-gradient(160deg, #fbe07c, #c5871a); }
 .ico[data-kind="b"] { width: 48px; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .3)); }
+/* A monster portrait (m-) has its own background, framed like an item tile. */
+.ico[data-kind="m"] img { border-radius: 9px; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .4), 0 2px 0 rgba(0, 0, 0, .22); }
 
 /* ---- cards ------------------------------------------------------------------------------- */
 
@@ -242,6 +248,73 @@ h1 { font-size: 1.3rem; }
 .ico.mini { display: inline-grid; width: 24px; height: 24px; margin: -2px 6px -2px 0; vertical-align: middle; }
 .ico.mini[data-kind="i"] { padding: 1px; border-radius: 6px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .45), 0 1px 0 rgba(0, 0, 0, .2); }
 .ico.mini[data-kind="b"] { width: 29px; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .3)); }
+
+/* ---- event ------------------------------------------------------------------------------- */
+
+/* Like the Duel card: a banner in the event's colours, then a light panel with the goal and the
+   plan. The banner is the event's art with the face on the right, faded in like hero art. */
+.card.event { padding: 0; background: none; border: 0; }
+.event[data-event="crystal-valley"] { --e1: #5d7ef2; --e2: #262c7c; --e-edge: #11163f; --e-glow: #5fd8ff; }
+.event-banner {
+  position: relative; display: flex; align-items: flex-end; min-height: 124px; padding: 12px 14px; overflow: hidden;
+  border-radius: 14px 14px 0 0; border: 2px solid var(--e-edge, #142236); border-bottom: 0; background: var(--e2, #2c4666);
+}
+.event-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* A wash from the left keeps the title readable over the art. */
+.event-banner::before {
+  content: ""; position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(90deg, rgba(20, 24, 82, .95) 0%, rgba(28, 34, 106, .6) 50%, rgba(28, 34, 106, .1) 100%);
+}
+.event-face {
+  position: absolute; z-index: 2; right: 0; bottom: 0; height: 112%; width: auto; aspect-ratio: 1; object-fit: cover;
+  -webkit-mask-image: radial-gradient(closest-side at 58% 54%, #000 52%, transparent 100%);
+  mask-image: radial-gradient(closest-side at 58% 54%, #000 52%, transparent 100%);
+}
+.event-head { position: relative; z-index: 3; max-width: 64%; }
+.event-eyebrow { margin: 0 0 2px; font-size: .7rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; color: var(--e-glow, var(--gold)); }
+.event-head h2 { font-size: 1.45rem; line-height: 1.05; }
+.event-head .duel-meta::before { content: "◆ "; color: var(--e-glow, var(--gold)); }
+.event-body { padding: 10px 10px 12px; border-radius: 0 0 14px 14px; background: var(--panel); color: var(--ink); border: 2px solid var(--e-edge, #0f1724); border-top: 0; }
+
+/* The goal: a strip in the event's colours with its icon glowing and the target in gold. */
+.event-goal {
+  display: flex; align-items: center; gap: 10px; margin: 0 0 10px; padding: 6px 12px 6px 8px; border-radius: 10px;
+  background: linear-gradient(var(--e1, var(--head-1)), var(--e2, var(--head-2))); border: 2px solid var(--e-edge, var(--edge));
+}
+.event-goal .ico { width: 34px; height: 34px; }
+.event-goal .ico[data-kind="i"] { padding: 0; background: none; box-shadow: none; filter: drop-shadow(0 0 5px var(--e-glow, #fff)); }
+.goal-label { font-size: .7rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; color: var(--e-glow, #fff3c4); }
+.goal-value {
+  margin-left: auto; font: 400 1.3rem/1.1 var(--font-display); color: var(--gold); font-variant-numeric: tabular-nums;
+  text-shadow: 1.5px 0 0 var(--stroke), -1.5px 0 0 var(--stroke), 0 1.5px 0 var(--stroke), 0 -1.5px 0 var(--stroke),
+    1px 1px 0 var(--stroke), -1px 1px 0 var(--stroke), 1px -1px 0 var(--stroke), -1px -1px 0 var(--stroke);
+}
+
+/* The plan: each step's icon, name and what it's for, then the map labels to look for. A step
+   after the first is introduced by "then" and an arrow. */
+.steps { list-style: none; margin: 0; padding: 0; }
+.steps li + li::before {
+  content: "then"; display: flex; align-items: center; justify-content: center; gap: 6px; height: 26px;
+  font-size: .7rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; color: #2b4565;
+}
+.step { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 10px; align-items: start; padding: 8px; border-radius: 10px; background: var(--tile); }
+.step h3 { font: 400 1.12rem/1.15 var(--font-display); letter-spacing: .01em; }
+.step p { margin: 2px 0 0; font-size: .85rem; font-weight: 700; line-height: 1.3; color: var(--muted); }
+.step .map-labels { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 7px; }
+.map-label small { margin-left: 5px; font-size: .75rem; font-weight: 800; color: var(--muted); }
+/* The game's label: the level on an orange shield, overlapping the grey name pill. */
+.gl { display: inline-flex; align-items: center; vertical-align: middle; }
+.gl b {
+  position: relative; z-index: 1; display: grid; place-items: center; width: 18px; height: 21px; margin-right: -5px; padding-bottom: 3px;
+  clip-path: polygon(0 0, 100% 0, 100% 68%, 50% 100%, 0 68%); background: linear-gradient(var(--shield-1), var(--shield-2));
+  color: #fff; font: 400 .8rem/1 var(--font-display); text-shadow: 0 1px 0 #6b2c05, 1px 0 0 #6b2c05, -1px 0 0 #6b2c05;
+}
+.gl > span {
+  padding: 0 9px 0 10px; border-radius: 0 999px 999px 0; background: linear-gradient(var(--pill-1), var(--pill-2));
+  color: #fff; font-size: .72rem; font-weight: 800; line-height: 18px; white-space: nowrap; text-shadow: 0 1px 0 rgba(0, 0, 0, .35);
+}
+.event .tip { display: flex; gap: 8px; align-items: flex-start; margin: 10px 2px 0; font-size: .83rem; font-weight: 700; line-height: 1.3; color: var(--muted); }
+.event .tip::before { content: "◷"; color: var(--e1, var(--accent)); font-weight: 900; }
 
 /* ---- routine and last-chance cards ------------------------------------------------------- */
 

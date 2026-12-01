@@ -117,7 +117,7 @@
   }
 
   // An image from assets/ in a frame the stylesheet draws: an item (i-) on a tile coloured by
-  // ICON_RARITY, a building (b-) as is. See the top of data.js.
+  // ICON_RARITY, a building (b-) as is, a monster portrait (m-) framed. See the top of data.js.
   function icon(name, cls = "ico") {
     if (!name) return el("span", { class: `${cls} blank`, "aria-hidden": "true" });
     const rarity = Object.keys(window.ICON_RARITY).find((r) => window.ICON_RARITY[r].includes(name)) || "blue";
@@ -390,6 +390,45 @@
     ] : []));
   }
 
+  // The event on the selected day's server weekday (EVENTS in data.js): a banner of its art with the
+  // face on the right, then its goal, its plan step by step and a tip.
+  function renderEvent() {
+    const date = dateForDuelDay(selected);
+    const weekday = WEEKDAYS[date.getUTCDay()];
+    const ev = (window.EVENTS || []).find((e) => e.weekday === weekday);
+    if (!ev) { $("event").replaceChildren(); return; }
+    const day = when(date);
+    $("event").replaceChildren(el("section", { class: "card event", "data-event": ev.id },
+      el("div", { class: "event-banner" },
+        el("img", { class: "event-bg", src: `assets/${ev.art}.webp`, alt: "", decoding: "async" }),
+        ev.face ? el("img", { class: "event-face", src: `assets/${ev.face}.webp`, alt: "", decoding: "async" }) : null,
+        el("div", { class: "event-head" },
+          el("p", { class: "event-eyebrow" }, day === weekday ? `Event on ${weekday}` : `Event ${day}`),
+          el("h2", {}, ev.title),
+          ev.meta ? el("p", { class: "duel-meta" }, ev.meta) : null)),
+      el("div", { class: "event-body" },
+        ev.goal ? el("p", { class: "event-goal" },
+          icon(ev.goal.icon),
+          el("span", { class: "goal-label" }, "Goal"),
+          el("span", { class: "goal-value" }, ev.goal.text)) : null,
+        el("ol", { class: "steps" }, ev.steps.map((s) => el("li", {},
+          el("div", { class: "step" },
+            icon(s.icon),
+            el("div", {},
+              el("h3", {}, s.title),
+              s.text ? el("p", {}, s.text) : null,
+              s.labels?.length ? el("p", { class: "map-labels" }, s.labels.map(mapLabel)) : null))))),
+        ev.tip ? el("p", { class: "tip" }, ev.tip) : null)));
+  }
+
+  // The game's map label for a monster or cluster: its level on an orange shield joined to its name
+  // on a grey pill, with an optional note after it.
+  function mapLabel({ level, name, note }) {
+    return el("span", { class: "map-label" },
+      el("span", { class: "gl" }, el("b", {}, el("span", { class: "sr-only" }, "Level "), String(level)), el("span", {}, name)),
+      note ? el("small", {}, note) : null);
+  }
+
   function updateProgress() {
     for (const card of document.querySelectorAll(".card.foldable")) {
       const boxes = card.querySelectorAll("input[type=checkbox]");
@@ -426,6 +465,7 @@
     round = currentRound();
     renderTabs();
     renderLastChance();
+    renderEvent();
     renderDuel();
     renderRoutine();
     renderStatus();
