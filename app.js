@@ -390,8 +390,8 @@
     ] : []));
   }
 
-  // The event on the selected day's server weekday (EVENTS in data.js): a banner of its art with the
-  // face on the right, then its goal, its plan step by step and a tip.
+  // The event on the selected day's server weekday (EVENTS in data.js): a banner of its art, then
+  // its goal and its plan step by step.
   function renderEvent() {
     const date = dateForDuelDay(selected);
     const weekday = WEEKDAYS[date.getUTCDay()];
@@ -401,7 +401,6 @@
     $("event").replaceChildren(el("section", { class: "card event", "data-event": ev.id },
       el("div", { class: "event-banner" },
         el("img", { class: "event-bg", src: `assets/${ev.art}.webp`, alt: "", decoding: "async" }),
-        ev.face ? el("img", { class: "event-face", src: `assets/${ev.face}.webp`, alt: "", decoding: "async" }) : null,
         el("div", { class: "event-head" },
           el("p", { class: "event-eyebrow" }, day === weekday ? `Event on ${weekday}` : `Event ${day}`),
           el("h2", {}, ev.title),
@@ -417,8 +416,7 @@
             el("div", {},
               el("h3", {}, s.title),
               s.text ? el("p", {}, s.text) : null,
-              s.labels?.length ? el("p", { class: "map-labels" }, s.labels.map(mapLabel)) : null))))),
-        ev.tip ? el("p", { class: "tip" }, ev.tip) : null)));
+              s.labels?.length ? el("p", { class: "map-labels" }, s.labels.map(mapLabel)) : null))))))));
   }
 
   // The game's map label for a monster or cluster: its level on an orange shield joined to its name

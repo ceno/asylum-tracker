@@ -104,9 +104,9 @@ window.LAST_CHANCE = [
 
 // Events with a plan worth remembering. An event's card sits above the Duel card on its server
 // weekday (`weekday`, a name from WEEKDAYS in app.js), for whichever day is selected. Its banner is
-// `art` with `face` on the right, faded in like hero art. Then the `goal`, and the `steps` in
-// order, each with the game's map `labels` to look for: a level on an orange shield and a name.
-// The Crystal Cluster Valley numbers and tip come from the LA-S78 fan site's guide
+// `art`. Then the `goal`, and the `steps` in order, each with the game's map `labels` to look
+// for: a level on an orange shield and a name.
+// The Crystal Cluster Valley numbers come from the LA-S78 fan site's guide
 // (LA-S78/la-s78.github.io `_source/crystal.md`).
 window.EVENTS = [
   {
@@ -115,7 +115,6 @@ window.EVENTS = [
     weekday: "Sun",
     meta: "Solo · 30 min",
     art: "art-crystal-valley",
-    face: "m-plague-doctor",
     goal: { text: "150,000 crystals", icon: "i-crystal" },
     steps: [
       { title: "Kill Plague Rats", text: "Until the skill tree is full: 2,300 skill crystals.", icon: "m-plague-rat",
@@ -123,7 +122,6 @@ window.EVENTS = [
       { title: "Gather crystal clusters", text: "Level 2 and level 3 only.", icon: "i-crystal",
         labels: [{ level: 2, name: "Crystal Cluster" }, { level: 3, name: "Crystal Cluster" }] },
     ],
-    tip: "Last 7 minutes: the Sacred Crystal Cluster in the centre opens.",
   },
 ];
 
