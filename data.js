@@ -135,7 +135,6 @@ window.EVENTS = [
     art: "i-shield",
     goal: { label: "Day 6 starts", text: "{reset}", icon: "i-shield" },
     steps: [
-      { title: "Bring your squads home", text: "Squads out on the map aren't covered by the shield.", icon: "i-return-now" },
       { title: "Raise a shield", text: "Day 6 scores kills, so unshielded cities get hit. Pick one that lasts until you're back.", icon: "i-shield" },
     ],
   },
