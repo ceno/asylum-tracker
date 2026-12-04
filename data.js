@@ -145,12 +145,13 @@ window.EVENTS = [
 // (the rest day is skipped).
 // An objective with `sb` also scores in Survival Battle rounds of that theme, so it's shown at
 // those rounds' times instead of under "Anytime". Its `text` is the same as the theme's task in
-// SURVIVAL_BATTLE.tasks.
+// SURVIVAL_BATTLE.tasks, unless it scores by spending one of them, which `via` names: Falcon
+// Quests spend Stamina, so in Enhance Raven rounds they're shown as "Stamina (Falcon Quests)".
 // `art` is the picture on the day's banner and `icon` the one on its day button.
 window.DUEL_DAYS = [
   { day: 1, title: "Enhance Raven", art: "b-falcon-tower-lg", icon: "i-raven-essence", objectives: [
     { text: "Raven Essence", icon: "i-raven-essence" },
-    { text: "Falcon Quests", icon: "b-falcon-tower" },
+    { text: "Falcon Quests", icon: "b-falcon-tower", sb: "raven", via: "Stamina" },
     { text: "Stamina", icon: "i-stamina", sb: "raven" },
     { text: "Raven Fruit", icon: "i-raven-fruit", sb: "raven" },
     { text: "Gather Grain, Timber and Herbs", icon: "i-resource-supply" },
@@ -165,7 +166,7 @@ window.DUEL_DAYS = [
   ] },
   { day: 3, title: "Research & Raven Gear Chests", art: "h-grenwald", icon: "i-raven-chest", objectives: [
     { text: "Raven Gear Chests", icon: "i-raven-chest" },
-    { text: "Falcon Quests", icon: "b-falcon-tower" },
+    { text: "Falcon Quests", icon: "b-falcon-tower", sb: "raven", via: "Stamina" },
     { text: "Research speedups", icon: "i-research-speedup", sb: "research" },
     { text: "Study Scrolls", icon: "i-study-scroll" },
     { text: "Tech Might (finish research)", icon: "i-instant-research", sb: "research" },
@@ -183,7 +184,7 @@ window.DUEL_DAYS = [
     { text: "Tech Might (finish research)", icon: "i-instant-research", sb: "research" },
     { text: "Research speedups", icon: "i-research-speedup", sb: "research" },
     { text: "Construction speedups", icon: "i-construction-speedup", sb: "territory" },
-    { text: "Falcon Quests", icon: "b-falcon-tower" },
+    { text: "Falcon Quests", icon: "b-falcon-tower", sb: "raven", via: "Stamina" },
   ] },
   { day: 6, title: "Combat & Final Speedups", art: "h-daskal", icon: "i-eliminate", objectives: [
     { text: "UR Caravans", icon: "i-trade-agreement" },
