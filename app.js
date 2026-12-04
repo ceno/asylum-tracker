@@ -223,14 +223,17 @@
   }
 
   // An item's small icon and its name. A name too long for a line may wrap, but the icon stays
-  // with its first word. `via` names the objectives that score by spending it, shown in bold after
-  // it, as in "Stamina (Falcon Quests)".
+  // with its first word. `via` lists the objectives that score by spending it, each with its icon
+  // and in bold, in brackets after it, as in "Stamina (Falcon Quests)". Each of those is kept on one
+  // line with its icon and brackets, so a narrow screen breaks the line before the bracket.
   function pair(name, art, cls, via = []) {
     const [first, ...rest] = name.split(" ");
+    const spender = (o, n) => [n ? ", " : " ", el("span", { class: "nw" },
+      n ? null : "(", icon(o.icon, "ico mini"), el("b", {}, o.text), n === via.length - 1 ? ")" : null)];
     return el("span", { class: cls ? `pair ${cls}` : "pair" },
       el("span", { class: "nw" }, icon(art, "ico mini"), first),
       rest.length ? ` ${rest.join(" ")}` : null,
-      via.length ? el("span", { class: "via" }, " (", el("b", {}, via.join(", ")), ")") : null);
+      via.length ? el("span", { class: "via" }, via.flatMap(spender)) : null);
   }
 
   // The Survival Battle heading. On a Duel day it has a "Show all" switch, which adds the rounds
@@ -329,7 +332,7 @@
         const name = o.via || o.text;
         let t = scored.find((x) => x.text === name);
         if (!t) scored.push(t = { text: name, icon: (listed.find((x) => x.text === name) || o).icon, duel: true, via: [] });
-        if (o.via) t.via.push(o.text);
+        if (o.via) t.via.push(o);
       });
       // A scored task missing from the theme's list still shows, after it.
       const tasks = [...listed.map((t) => scored.find((x) => x.text === t.text) || t),
