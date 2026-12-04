@@ -223,12 +223,14 @@
   }
 
   // An item's small icon and its name. A name too long for a line may wrap, but the icon stays
-  // with its first word.
-  function pair(name, art, cls) {
+  // with its first word. `via` names the objectives that score by spending it, shown in bold after
+  // it, as in "Stamina (Falcon Quests)".
+  function pair(name, art, cls, via = []) {
     const [first, ...rest] = name.split(" ");
     return el("span", { class: cls ? `pair ${cls}` : "pair" },
       el("span", { class: "nw" }, icon(art, "ico mini"), first),
-      rest.length ? ` ${rest.join(" ")}` : null);
+      rest.length ? ` ${rest.join(" ")}` : null,
+      via.length ? el("span", { class: "via" }, " (", el("b", {}, via.join(", ")), ")") : null);
   }
 
   // The Survival Battle heading. On a Duel day it has a "Show all" switch, which adds the rounds
@@ -259,9 +261,9 @@
     const now = new Date();
     const rows = [];
     // The spaces between items are where a line may break.
-    const objectives = (s) => s.items.flatMap((o, n) => [n ? " " : null, pair(text(o), o.icon)]);
+    const objectives = (s) => s.scored.flatMap((t, n) => [n ? " " : null, pair(t.text, t.icon, "", t.via)]);
     const tasks = (s) => s.tasks.flatMap((t, n) => [n ? " " : null,
-      pair(t.text, t.icon, duelDay && !t.duel ? "off" : "")]);
+      pair(t.text, t.icon, duelDay && !t.duel ? "off" : "", t.via)]);
     const tagged = full && duelDay;
     slots.forEach((s, i) => {
       const phase = now >= s.end ? "past" : now >= s.start ? "now" : "";
@@ -311,19 +313,28 @@
   }
 
   // The rounds of a Duel day that overlap the hours in SB.show. Each has `items`, the Duel
-  // objectives its theme also scores that day (none in the other rounds, or on the rest day), and
-  // `tasks`, everything that scores in it, each marked `duel` if it's one of those objectives.
+  // objectives its theme also scores that day (none in the other rounds, or on the rest day);
+  // `scored`, the tasks those score as, in their order and marked `duel`; and `tasks`, everything
+  // that scores in it. An objective with `via` scores by spending that task, so it's shown as the
+  // task with the objective's name after it, as in "Stamina (Falcon Quests)".
   function rounds(day) {
     const objectives = window.DUEL_DAYS[day - 1].objectives;
     return (SB.schedule[day] || []).flatMap((theme, i) => {
       const start = roundStart(day, i), end = roundStart(day, i + 1);
       if (!shown(day, start, end)) return [];
       const items = objectives.filter((o) => o.sb === theme);
-      // An objective missing from the theme's list still shows, after it.
       const listed = SB.tasks[theme] || [];
-      const tasks = [...listed, ...items.filter((o) => !listed.some((t) => t.text === o.text))]
-        .map((t) => ({ ...t, duel: items.some((o) => o.text === t.text) }));
-      return [{ theme, items, tasks, start, end }];
+      const scored = [];
+      items.forEach((o) => {
+        const name = o.via || o.text;
+        let t = scored.find((x) => x.text === name);
+        if (!t) scored.push(t = { text: name, icon: (listed.find((x) => x.text === name) || o).icon, duel: true, via: [] });
+        if (o.via) t.via.push(o.text);
+      });
+      // A scored task missing from the theme's list still shows, after it.
+      const tasks = [...listed.map((t) => scored.find((x) => x.text === t.text) || t),
+        ...scored.filter((t) => !listed.some((x) => x.text === t.text))];
+      return [{ theme, items, scored, tasks, start, end }];
     });
   }
 
