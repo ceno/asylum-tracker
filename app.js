@@ -359,13 +359,14 @@
   }
 
   // Drops the `duel: true` groups and tasks on the rest day, when the Duel doesn't score,
-  // the `notSunday: true` tasks on the server's Sunday, and `weekday` tasks on other weekdays.
+  // the `notSunday: true` tasks on the server's Sunday, and `weekday` and `duelDay` tasks on other days.
   function forToday(block) {
     const rest = todayDay === 7;
     const sunday = LAST_DAY.week(today);
     const weekday = WEEKDAYS[today.getUTCDay()];
     const keep = (tasks) => tasks.filter((t) =>
-      !(rest && t.duel) && !(sunday && t.notSunday) && !(t.weekday && t.weekday !== weekday));
+      !(rest && t.duel) && !(sunday && t.notSunday) && !(t.weekday && t.weekday !== weekday) &&
+      !(t.duelDay && t.duelDay !== todayDay));
     return block.groups
       ? { ...block, groups: block.groups.filter((g) => !(rest && g.duel)).map((g) => ({ ...g, tasks: keep(g.tasks) })) }
       : { ...block, tasks: keep(block.tasks) };
@@ -390,32 +391,34 @@
     ] : []));
   }
 
-  // The event on the selected day's server weekday (EVENTS in data.js): a banner of its art, then
-  // its goal and its plan step by step.
+  // The event on the selected day's server weekday or Duel day (EVENTS in data.js): a banner of
+  // its art, then its goal and its plan step by step.
   function renderEvent() {
     const date = dateForDuelDay(selected);
     const weekday = WEEKDAYS[date.getUTCDay()];
-    const ev = (window.EVENTS || []).find((e) => e.weekday === weekday);
+    const ev = (window.EVENTS || []).find((e) => e.weekday === weekday || e.duelDay === selected);
     if (!ev) { $("event").replaceChildren(); return; }
     const day = when(date);
+    const fill = (t) => t?.replace("{reset}", hhmm(dayStart(addDays(date, 1))));
+    const item = ev.art.startsWith("i-");
     $("event").replaceChildren(el("section", { class: "card event", "data-event": ev.id },
       el("div", { class: "event-banner" },
-        el("img", { class: "event-bg", src: `assets/${ev.art}.webp`, alt: "", decoding: "async" }),
+        el("img", { class: item ? "event-item" : "event-bg", src: `assets/${ev.art}.webp`, alt: "", decoding: "async" }),
         el("div", { class: "event-head" },
-          el("p", { class: "event-eyebrow" }, day === weekday ? `Event on ${weekday}` : `Event ${day}`),
+          el("p", { class: "event-eyebrow" }, ev.eyebrow || (day === weekday ? `Event on ${weekday}` : `Event ${day}`)),
           el("h2", {}, ev.title),
           ev.meta ? el("p", { class: "duel-meta" }, ev.meta) : null)),
       el("div", { class: "event-body" },
         ev.goal ? el("p", { class: "event-goal" },
           icon(ev.goal.icon),
-          el("span", { class: "goal-label" }, "Goal"),
-          el("span", { class: "goal-value" }, ev.goal.text)) : null,
+          el("span", { class: "goal-label" }, ev.goal.label || "Goal"),
+          el("span", { class: "goal-value" }, fill(ev.goal.text))) : null,
         el("ol", { class: "steps" }, ev.steps.map((s) => el("li", {},
           el("div", { class: "step" },
             icon(s.icon),
             el("div", {},
               el("h3", {}, s.title),
-              s.text ? el("p", {}, s.text) : null,
+              s.text ? el("p", {}, fill(s.text)) : null,
               s.labels?.length ? el("p", { class: "map-labels" }, s.labels.map(mapLabel)) : null))))))));
   }
 

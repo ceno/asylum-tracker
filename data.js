@@ -16,7 +16,8 @@ window.ROUTINE = [
     // groups split a block under sub-headers; ids stay unique across the whole block.
     // A group or task with `duel: true` is hidden on the Duel rest day, when nothing scores.
     // A task with `notSunday: true` is hidden on the server's Sunday, and one with
-    // `weekday: "Fri"` (a name from WEEKDAYS in app.js) is only shown on that server weekday.
+    // `weekday: "Fri"` (a name from WEEKDAYS in app.js) is only shown on that server weekday, and
+    // `duelDay: 5` only on that Duel day.
     groups: [
       {
         title: "Base",
@@ -87,7 +88,7 @@ window.ROUTINE = [
       { id: "dismantle-gear", text: "Disassemble gear", icon: "i-refined-iron" },
       { id: "ur-gear", text: "Attempt to make UR gear", icon: "i-ur-sword" },
       { id: "diamonds", text: "Consume Diamonds", icon: "i-diamonds" },
-      { id: "raise-shield", text: "Raise shield", icon: "i-shield", weekday: "Fri" },
+      { id: "raise-shield", text: "Raise shield", icon: "i-shield", duelDay: 5 },
     ],
   },
 ];
@@ -103,9 +104,11 @@ window.LAST_CHANCE = [
 ];
 
 // Events with a plan worth remembering. An event's card sits above the Duel card on its server
-// weekday (`weekday`, a name from WEEKDAYS in app.js), for whichever day is selected. Its banner is
-// `art`. Then the `goal`, and the `steps` in order, each with the game's map `labels` to look
-// for: a level on an orange shield and a name.
+// weekday (`weekday`, a name from WEEKDAYS in app.js) or Duel day (`duelDay`), for whichever day is
+// selected. Its banner is `art`: a scene fills it, an `i-` item glows on its right. `eyebrow`
+// replaces "Event on <weekday>". Then the `goal`, and the `steps` in order, each with the game's map
+// `labels` to look for: a level on an orange shield and a name. "{reset}" in a goal or step is
+// replaced by the time of the reset that ends that day.
 // The Crystal Cluster Valley numbers come from the LA-S78 fan site's guide
 // (LA-S78/la-s78.github.io `_source/crystal.md`).
 window.EVENTS = [
@@ -121,6 +124,19 @@ window.EVENTS = [
         labels: [{ level: 1, name: "Plague Rat", note: "75 each" }, { level: 2, name: "Plague Rat", note: "150 each" }] },
       { title: "Gather crystal clusters", text: "Level 2 and level 3 only.", icon: "i-crystal",
         labels: [{ level: 2, name: "Crystal Cluster" }, { level: 3, name: "Crystal Cluster" }] },
+    ],
+  },
+  {
+    id: "shield-up",
+    title: "Shield up",
+    duelDay: 5,
+    eyebrow: "Before Duel Day 6",
+    meta: "Before you log off",
+    art: "i-shield",
+    goal: { label: "Day 6 starts", text: "{reset}", icon: "i-shield" },
+    steps: [
+      { title: "Bring your squads home", text: "Squads out on the map aren't covered by the shield.", icon: "i-return-now" },
+      { title: "Raise a shield", text: "Day 6 scores kills, so unshielded cities get hit. Pick one that lasts until you're back.", icon: "i-shield" },
     ],
   },
 ];

@@ -255,11 +255,15 @@ h1 { font-size: 1.3rem; }
    plan. The banner is the event's art across its width, set low to show the plague doctor's hat. */
 .card.event { padding: 0; background: none; border: 0; }
 .event[data-event="crystal-valley"] { --e1: #5d7ef2; --e2: #262c7c; --e-edge: #11163f; --e-glow: #5fd8ff; }
+.event[data-event="shield-up"] { --e1: #3f9bd8; --e2: #173a6b; --e-edge: #0c1f3b; --e-glow: #8fe3ff; }
 .event-banner {
   position: relative; display: flex; align-items: flex-end; min-height: 116px; padding: 12px 14px; overflow: hidden;
   border-radius: 14px 14px 0 0; border: 2px solid var(--e-edge, #142236); border-bottom: 0; background: var(--e2, #2c4666);
 }
 .event-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 80%; }
+/* An item instead of a scene: large on the right in a glow of the event's colour. */
+.event-item { position: absolute; right: 10px; top: 50%; width: 104px; height: 104px; object-fit: contain; transform: translateY(-50%); filter: drop-shadow(0 0 14px var(--e-glow, #fff)); }
+.event-banner:has(.event-item) { background: radial-gradient(circle at 82% 50%, var(--e1, #4a6f9c) 0, var(--e2, #2c4666) 62%); }
 /* A wash from the left keeps the title readable over the art. */
 .event-banner::before {
   content: ""; position: absolute; inset: 0; z-index: 1;
