@@ -96,11 +96,11 @@ window.ROUTINE = [
 // Shops whose stock resets each week (after Sunday) or each month. On a shop's last day, it's
 // listed in a "Last chance to buy" card at the top. Ticks are kept as `last-chance:<id>`.
 window.LAST_CHANCE = [
-  { id: "honor-shop", text: "Buy what you want in the Honor Shop", resets: "month", icon: "b-hall-of-honor" },
-  { id: "alliance-shop", text: "Buy what you want in the Alliance Shop", resets: "week", icon: "i-alliance-coins" },
-  { id: "vip-shop", text: "Buy what you want in the VIP Shop", resets: "week", icon: "i-vip-points" },
-  { id: "expedition-shop", text: "Buy what you want in the Expedition Shop", resets: "week", icon: "b-explorers-camp" },
-  { id: "sanctuary-shop", text: "Buy what you want in the Sanctuary Shop", resets: "week", icon: "b-sanctuary" },
+  { id: "honor-shop", text: "Buy from the Honor Shop", resets: "month", icon: "b-hall-of-honor" },
+  { id: "alliance-shop", text: "Buy from the Alliance Shop", resets: "week", icon: "i-alliance-coins" },
+  { id: "vip-shop", text: "Buy from the VIP Shop", resets: "week", icon: "i-vip-points" },
+  { id: "expedition-shop", text: "Buy from the Expedition Shop", resets: "week", icon: "b-explorers-camp" },
+  { id: "sanctuary-shop", text: "Buy from the Sanctuary Shop", resets: "week", icon: "b-sanctuary" },
 ];
 
 // Events with a plan worth remembering. An event's card sits above the Duel card on its server
