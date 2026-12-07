@@ -330,21 +330,29 @@ h1 { font-size: 1.3rem; }
 .progress { color: #fff; font-size: .8rem; font-weight: 900; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .fold-btn { background: none; border: none; padding: 0; color: var(--gold); font: inherit; font-size: .8rem; font-weight: 800; cursor: pointer; }
 .fold-btn::after { content: ""; position: absolute; inset: -8px 0; }
-.bar { display: block; height: 8px; overflow: hidden; background: #0f1d30; border-inline: 2px solid var(--edge); }
+/* The progress bar's track is the panel's own colour, so a card with nothing ticked has no dark
+   strip under its header: the green fills in there as items are ticked. */
+.bar { display: block; height: 8px; overflow: hidden; background: var(--panel); border-inline: 2px solid var(--edge); }
 .bar i { display: block; height: 100%; width: calc(var(--p, 0) * 100%); background: linear-gradient(#8ee05a, #3d9b1c); transition: width .3s ease; }
 .foldable.folded .bar { height: 10px; border-bottom: 2px solid var(--edge); border-radius: 0 0 10px 10px; }
 .fold-body { display: grid; grid-template-rows: 1fr; overflow: hidden; transition: grid-template-rows .25s ease; }
 .fold-body > div { min-height: 0; overflow: hidden; }
-.foldable .fold-body > div { padding: 2px 8px 8px; background: var(--panel); color: var(--ink); border: 2px solid var(--edge); border-top: 0; border-radius: 0 0 14px 14px; }
+.foldable .fold-body > div {
+  padding: 2px 8px 8px; background: var(--panel); color: var(--ink); border: 2px solid var(--edge); border-top: 0; border-radius: 0 0 14px 14px;
+  transition: padding .25s ease, border-width .25s ease;
+}
 .foldable .sub { padding: 6px 4px 0; font-weight: 700; }
 .foldable .group-head { padding: 0 4px; }
-/* The pause lets the last tick show before the card folds. */
+/* The pause lets the last tick show before the card folds. Folded, the list's padding and bottom
+   edge go too, so the green bar is the card's bottom edge. */
 .foldable.folded .fold-body { grid-template-rows: 0fr; transition-delay: .35s; }
+.foldable.folded .fold-body > div { padding-block: 0; border-bottom-width: 0; transition-delay: .35s; }
 
 /* Last chance: the game's orange shop banner, until every shop is ticked. */
 .last-chance .section-head { background: linear-gradient(#ffb547, #d8641a); border-color: #6b2c05; }
 .last-chance .bar,
 .last-chance .fold-body > div { border-color: #6b2c05; }
+.last-chance .bar,
 .last-chance .fold-body > div { background: #fff4dc; }
 .last-chance .checks li { background: #ffe7b8; }
 .last-chance.complete .section-head { background: linear-gradient(var(--head-1), var(--head-2)); border-color: var(--edge); }
