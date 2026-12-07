@@ -43,7 +43,6 @@ window.ROUTINE = [
         duel: true,
         tasks: [
           { id: "duel-research", text: "Check research for opportunities to maximise points", icon: "i-instant-research" },
-          { id: "duel-plan", text: "Plan out tasks to complete to achieve points", icon: "i-outstanding" },
         ],
       },
     ],
@@ -105,10 +104,11 @@ window.LAST_CHANCE = [
 
 // Events with a plan worth remembering. An event's card sits above the Duel card on its server
 // weekday (`weekday`, a name from WEEKDAYS in app.js) or Duel day (`duelDay`), for whichever day is
-// selected. Its banner is `art`: a scene fills it, an `i-` item glows on its right. `eyebrow`
-// replaces "Event on <weekday>". Then the `goal`, and the `steps` in order, each with the game's map
-// `labels` to look for: a level on an orange shield and a name. "{reset}" in a goal or step is
-// replaced by the time of the reset that ends that day.
+// selected. Its banner is `art`: a scene fills it, an `i-` item glows on its right. `meta` goes in a
+// pill under the title. Then the `goal`, and the `steps` in order, each with the game's map `labels`
+// to look for: a level on an orange shield and a name. An event with a single thing to do has a
+// sentence (`text`) instead of a goal and steps. "{reset}" in any of these is replaced by the time
+// of the reset that ends that day.
 // The Crystal Cluster Valley numbers come from the LA-S78 fan site's guide
 // (LA-S78/la-s78.github.io `_source/crystal.md`).
 window.EVENTS = [
@@ -130,13 +130,9 @@ window.EVENTS = [
     id: "shield-up",
     title: "Shield up",
     duelDay: 5,
-    eyebrow: "Before Duel Day 6",
-    meta: "Before you log off",
+    meta: "Day 6 starts at {reset}",
     art: "i-shield",
-    goal: { label: "Day 6 starts", text: "{reset}", icon: "i-shield" },
-    steps: [
-      { title: "Raise a shield", text: "Day 6 scores kills, so unshielded cities get hit. Pick one that lasts until you're back.", icon: "i-shield" },
-    ],
+    text: "Day 6 scores kills, so unshielded cities get hit. Raise a shield that lasts until you're back.",
   },
 ];
 

@@ -182,6 +182,7 @@
     $("duel-title").textContent = info.title;
     $("duel-art").src = `assets/${info.art}.webp`;
     $("duel-art").dataset.kind = info.art.split("-")[0];
+    $("duel-meta").classList.toggle("countdown", selected === todayDay);
     $("duel-meta").textContent = selected === todayDay
       ? `Ends in ${untilReset()}`
       : `${WEEKDAYS[date.getUTCDay()]} ${date.getUTCDate()} ${date.toLocaleString("en", { month: "short", timeZone: "UTC" })}`;
@@ -343,7 +344,7 @@
 
   // A card of today's ticks that folds to its header once every item is ticked. The header has the
   // block's building, its time and a progress bar. Ticks are saved as `<prefix>:<task id>`.
-  function foldCard(block, prefix, { eyebrow, sub, cls = "" } = {}) {
+  function foldCard(block, prefix, { sub, cls = "" } = {}) {
     const key = dateKey(today);
     const list = (tasks) =>
       el("ul", { class: "checks" }, tasks.map((t) => checkItem(key, `${prefix}:${t.id}`, t.text, t)));
@@ -353,7 +354,6 @@
     };
     return el("section", { class: `card foldable ${cls}`.trim(), "data-block": block.id },
       icon(block.art, "card-art"),
-      eyebrow ? el("p", { class: "eyebrow" }, eyebrow) : null,
       el("div", { class: "section-head" },
         el("h2", {}, block.title),
         block.time ? el("span", { class: "time" }, block.time) : null,
@@ -398,7 +398,6 @@
     const shops = periods.map((p) => `${p}ly`).join(" and ");
     $("last-chance").replaceChildren(...(tasks.length ? [
       foldCard({ id: "last-chance", title: "Last chance to buy", art: "b-nomad-trader", tasks }, "last-chance", {
-        eyebrow: `Last day of the ${periods.join(" and ")}`,
         sub: `${shops[0].toUpperCase()}${shops.slice(1)} shops reset at ${hhmm(nextReset(new Date()))}`,
         cls: "last-chance",
       }),
@@ -406,34 +405,33 @@
   }
 
   // The event on the selected day's server weekday or Duel day (EVENTS in data.js): a banner of
-  // its art, then its goal and its plan step by step.
+  // its art, then its goal and its plan step by step, or just a sentence.
   function renderEvent() {
     const date = dateForDuelDay(selected);
     const weekday = WEEKDAYS[date.getUTCDay()];
     const ev = (window.EVENTS || []).find((e) => e.weekday === weekday || e.duelDay === selected);
     if (!ev) { $("event").replaceChildren(); return; }
-    const day = when(date);
     const fill = (t) => t?.replace("{reset}", hhmm(dayStart(addDays(date, 1))));
     const item = ev.art.startsWith("i-");
     $("event").replaceChildren(el("section", { class: "card event", "data-event": ev.id },
       el("div", { class: "event-banner" },
         el("img", { class: item ? "event-item" : "event-bg", src: `assets/${ev.art}.webp`, alt: "", decoding: "async" }),
         el("div", { class: "event-head" },
-          el("p", { class: "event-eyebrow" }, ev.eyebrow || (day === weekday ? `Event on ${weekday}` : `Event ${day}`)),
           el("h2", {}, ev.title),
-          ev.meta ? el("p", { class: "duel-meta" }, ev.meta) : null)),
+          ev.meta ? el("p", { class: "duel-meta" }, fill(ev.meta)) : null)),
       el("div", { class: "event-body" },
         ev.goal ? el("p", { class: "event-goal" },
           icon(ev.goal.icon),
           el("span", { class: "goal-label" }, ev.goal.label || "Goal"),
           el("span", { class: "goal-value" }, fill(ev.goal.text))) : null,
-        el("ol", { class: "steps" }, ev.steps.map((s) => el("li", {},
+        ev.text ? el("p", { class: "event-text" }, fill(ev.text)) : null,
+        ev.steps?.length ? el("ol", { class: "steps" }, ev.steps.map((s) => el("li", {},
           el("div", { class: "step" },
             icon(s.icon),
             el("div", {},
               el("h3", {}, s.title),
               s.text ? el("p", {}, fill(s.text)) : null,
-              s.labels?.length ? el("p", { class: "map-labels" }, s.labels.map(mapLabel)) : null))))))));
+              s.labels?.length ? el("p", { class: "map-labels" }, s.labels.map(mapLabel)) : null))))) : null)));
   }
 
   // The game's map label for a monster or cluster: its level on an orange shield joined to its name

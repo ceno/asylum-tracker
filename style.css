@@ -131,9 +131,8 @@ h1 { font-size: 1.3rem; }
 /* ---- cards ------------------------------------------------------------------------------- */
 
 .card { margin-top: 16px; padding: 12px; border-radius: 14px; background: var(--panel); color: var(--ink); border: 2px solid #0f1724; }
-.eyebrow { margin: 0 0 2px; font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; font-weight: 800; }
 .sub { margin: 4px 0 0; color: var(--muted); font-size: .85rem; }
-.group-head { margin: 16px 0 0; font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; font-weight: 800; color: var(--muted); }
+.group-head { margin: 16px 0 0; font-size: .8rem; font-weight: 800; color: var(--muted); }
 .minor-head { margin: 10px 0 0; font-size: .8rem; font-weight: 800; color: var(--muted); }
 .credit { margin: 28px 0 0; text-align: center; font-size: .75rem; color: var(--frame-muted); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -172,10 +171,12 @@ h1 { font-size: 1.3rem; }
   display: inline-block; margin: 5px 0 0; padding: 1px 8px; border-radius: 999px;
   background: rgba(0, 0, 0, .3); color: #fff; font-size: .78rem; font-weight: 800; font-variant-numeric: tabular-nums;
 }
-.duel-meta::before { content: "◷ "; color: var(--gold); }
+.duel-meta.countdown::before { content: "◷ "; color: var(--gold); }
 .duel-body { padding: 4px 10px 12px; border-radius: 0 0 14px 14px; background: var(--panel); color: var(--ink); border: 2px solid #0f1724; border-top: 0; }
-.duel-body .group-head { margin: 12px 0 0; padding: 5px 10px; border-radius: 6px; text-align: center; background: #c3d2e2; color: #2b4565; font-weight: 900; letter-spacing: .04em; }
+/* "Save for tomorrow" sits under a rule across the card, where today's objectives end. */
+.duel-body .group-head { margin: 14px -10px 0; padding: 12px 10px 0; border-top: 2px solid var(--line); }
 .duel-body .sub { text-align: center; }
+.duel-body .group-head + .sub { margin-top: 0; text-align: left; }
 
 /* Objectives as icon and name pairs, as on the timeline, wrapping like a sentence. */
 .pairs { list-style: none; margin: 3px 0 0; padding: 0 4px; line-height: 24px; }
@@ -255,7 +256,7 @@ h1 { font-size: 1.3rem; }
 /* ---- event ------------------------------------------------------------------------------- */
 
 /* Like the Duel card: a banner in the event's colours, then a light panel with the goal and the
-   plan. The banner is the event's art across its width, set low to show the plague doctor's hat. */
+   plan, or just a sentence. The banner is the event's art across its width, set low to show the plague doctor's hat. */
 .card.event { padding: 0; background: none; border: 0; }
 .event[data-event="crystal-valley"] { --e1: #5d7ef2; --e2: #262c7c; --e-edge: #11163f; --e-glow: #5fd8ff; }
 .event[data-event="shield-up"] { --e1: #3f9bd8; --e2: #173a6b; --e-edge: #0c1f3b; --e-glow: #8fe3ff; }
@@ -273,10 +274,9 @@ h1 { font-size: 1.3rem; }
   background: linear-gradient(90deg, rgba(22, 26, 86, .94) 0%, rgba(30, 36, 112, .6) 52%, rgba(30, 36, 112, 0) 100%);
 }
 .event-head { position: relative; z-index: 2; max-width: 70%; }
-.event-eyebrow { margin: 0 0 2px; font-size: .7rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; color: var(--e-glow, var(--gold)); }
 .event-head h2 { font-size: 1.45rem; line-height: 1.05; }
-.event-head .duel-meta::before { content: "◆ "; color: var(--e-glow, var(--gold)); }
 .event-body { padding: 10px 10px 12px; border-radius: 0 0 14px 14px; background: var(--panel); color: var(--ink); border: 2px solid var(--e-edge, #0f1724); border-top: 0; }
+.event-text { margin: 0; padding: 2px 4px; font-size: .92rem; font-weight: 700; line-height: 1.35; }
 
 /* The goal: a strip in the event's colours with its icon glowing and the target in gold. */
 .event-goal {
@@ -322,12 +322,9 @@ h1 { font-size: 1.3rem; }
    rows. A finished card folds to its header and bar; the whole header toggles it. */
 .card.foldable { position: relative; padding: 0; margin-top: 22px; background: none; border: 0; }
 .card-art { position: absolute; left: 6px; top: -14px; z-index: 1; width: 62px; height: 58px; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .45)); }
-.foldable .eyebrow,
 .foldable .section-head { padding-left: 76px; padding-right: 12px; background: linear-gradient(var(--head-1), var(--head-2)); border: 2px solid var(--edge); border-bottom: 0; }
-.foldable .eyebrow { margin: 0; padding-top: 8px; border-radius: 14px 14px 0 0; color: #fff3c4; }
 .section-head { position: relative; display: flex; align-items: center; gap: 8px; }
 .foldable .section-head { min-height: 50px; padding-block: 8px; border-radius: 14px 14px 0 0; }
-.foldable .eyebrow + .section-head { border-radius: 0; border-top: 0; padding-top: 0; }
 .foldable h2 { font-size: 1.3rem; margin-right: auto; min-width: 0; }
 .time { padding: 1px 8px; border-radius: 999px; background: rgba(0, 0, 0, .28); color: #fff; font-size: .8rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .progress { color: #fff; font-size: .8rem; font-weight: 900; font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -345,14 +342,11 @@ h1 { font-size: 1.3rem; }
 .foldable.folded .fold-body { grid-template-rows: 0fr; transition-delay: .35s; }
 
 /* Last chance: the game's orange shop banner, until every shop is ticked. */
-.last-chance .eyebrow,
 .last-chance .section-head { background: linear-gradient(#ffb547, #d8641a); border-color: #6b2c05; }
-.last-chance .eyebrow { color: #fff; text-shadow: 0 1px 0 rgba(0, 0, 0, .3); }
 .last-chance .bar,
 .last-chance .fold-body > div { border-color: #6b2c05; }
 .last-chance .fold-body > div { background: #fff4dc; }
 .last-chance .checks li { background: #ffe7b8; }
-.last-chance.complete .eyebrow,
 .last-chance.complete .section-head { background: linear-gradient(var(--head-1), var(--head-2)); border-color: var(--edge); }
 .last-chance.complete .bar,
 .last-chance.complete .fold-body > div { border-color: var(--edge); }
