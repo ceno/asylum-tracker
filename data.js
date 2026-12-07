@@ -31,7 +31,7 @@ window.ROUTINE = [
           { id: "caravans", text: "Dispatch 2 caravans (one golden)", icon: "i-trade-agreement" },
           { id: "soldiers", text: "Collect and start new soldiers", icon: "i-train-now" },
           { id: "recruit-survivor", text: "Recruit 1 survivor", icon: "i-survivor-ticket" },
-          { id: "covert-ops", text: "Dispatch covert ops", icon: "i-covert-order" },
+          { id: "covert-ops", text: "Dispatch 2 covert ops (one golden)", icon: "i-covert-order" },
           { id: "help-ops", text: "Help alliance ops", icon: "i-alliance-aid" },
           { id: "free-diamonds", text: "Collect free diamonds from the store", icon: "i-diamonds" },
           { id: "arena-likes", text: "Give Out Likes in the Arena", icon: "b-arena" },
@@ -56,7 +56,7 @@ window.ROUTINE = [
     tasks: [
       { id: "sanctuary-idle", text: "Claim Sanctuary idle rewards", icon: "b-sanctuary" },
       { id: "alliance-research", text: "Donate to Alliance Research", icon: "i-help-research" },
-      { id: "covert-ops", text: "Dispatch covert ops", icon: "i-covert-order" },
+      { id: "covert-ops", text: "Dispatch 2 covert ops (one golden)", icon: "i-covert-order" },
       { id: "help-ops", text: "Help alliance ops", icon: "i-alliance-aid" },
     ],
   },
