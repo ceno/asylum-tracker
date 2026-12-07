@@ -28,7 +28,7 @@ window.ROUTINE = [
           { id: "camp-idle", text: "Claim Explorer's Camp idle rewards", icon: "b-explorers-camp" },
           { id: "alliance-research", text: "Donate to Alliance Research", icon: "i-help-research" },
           { id: "falcon", text: "Complete Falcon Quests", icon: "b-falcon-tower" },
-          { id: "caravans", text: "Dispatch 2 caravans", icon: "i-trade-agreement" },
+          { id: "caravans", text: "Dispatch 2 caravans (one golden)", icon: "i-trade-agreement" },
           { id: "soldiers", text: "Collect and start new soldiers", icon: "i-train-now" },
           { id: "recruit-survivor", text: "Recruit 1 survivor", icon: "i-survivor-ticket" },
           { id: "covert-ops", text: "Dispatch covert ops", icon: "i-covert-order" },
