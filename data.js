@@ -56,7 +56,7 @@ window.ROUTINE = [
     tasks: [
       { id: "sanctuary-idle", text: "Claim Sanctuary idle rewards", icon: "b-sanctuary" },
       { id: "alliance-research", text: "Donate to Alliance Research", icon: "i-help-research" },
-      { id: "covert-ops", text: "Dispatch 2 covert ops (one golden)", icon: "i-covert-order" },
+      { id: "covert-ops", text: "Dispatch covert ops", icon: "i-covert-order" },
       { id: "help-ops", text: "Help alliance ops", icon: "i-alliance-aid" },
     ],
   },
